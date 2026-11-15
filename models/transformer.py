@@ -16,7 +16,6 @@ class ECGTransformerBlock(nn.Module):
         )
 
         self.norm2 = nn.LayerNorm(embed_dim)
-
         self.feed_forward = nn.Sequential(
             nn.Linear(embed_dim, 128),
             nn.GELU(),
@@ -24,14 +23,14 @@ class ECGTransformerBlock(nn.Module):
             nn.Linear(128, embed_dim)
         )
 
-    def forward(self, x):
+    def forward(self, x, return_attention=True):
         normalized = self.norm1(x)
 
         attended, weights = self.attention(
             normalized,
             normalized,
             normalized,
-            need_weights=True,
+            need_weights=return_attention,
             average_attn_weights=False
         )
 
@@ -75,7 +74,7 @@ class ECGTransformer(nn.Module):
         self.norm = nn.LayerNorm(embed_dim)
         self.classifier = nn.Linear(embed_dim, num_classes)
 
-    def forward(self, x):
+    def encode(self, x, return_attentions=False):
         x = self.patch_embedding(x)
         x = x.transpose(1, 2)
         x = x + self.position_embedding
@@ -83,11 +82,24 @@ class ECGTransformer(nn.Module):
         attentions = []
 
         for layer in self.layers:
-            x, weights = layer(x)
-            attentions.append(weights)
+            x, weights = layer(
+                x,
+                return_attention=return_attentions
+            )
 
-        x = self.norm(x)
-        x = x.mean(dim=1)
-        logits = self.classifier(x)
+            if return_attentions:
+                attentions.append(weights)
+
+        features = self.norm(x).mean(dim=1)
+
+        return features, attentions
+
+    def forward(self, x):
+        features, attentions = self.encode(
+            x,
+            return_attentions=True
+        )
+
+        logits = self.classifier(features)
 
         return logits, attentions

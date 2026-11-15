@@ -1,101 +1,146 @@
+# ECG Arrhythmia Detection with Self-Supervised Pretraining
 
-# ECG Arrhythmia Detection with Self-Supervised Learning
+Binary classification of **atrial fibrillation (AFIB) vs normal sinus rhythm (SR)** from 12-lead ECGs in the [PTB-XL](https://physionet.org/content/ptb-xl/1.0.3/) dataset, using a custom 1D Transformer pretrained with SimCLR-style contrastive learning and fine-tuned on only **80 labeled recordings**. It is compared against a supervised-from-scratch Transformer and a Random Forest on hand-crafted features, all trained on identical labeled subsets across 5 seeds.
 
-A deep learning project exploring ECG arrhythmia classification using Transformer-based architectures and self-supervised representation learning.
+## Key findings
 
-## Overview
+- With 80 labeled recordings, a **Random Forest on simple statistical and RR-interval features was the best model** (test F1 0.775, ROC-AUC 0.849).
+- Improving the pretraining (more unlabeled data and ECG-appropriate augmentations) made the SSL Transformer **substantially better than the first SSL attempt** (test F1 0.669 → 0.710, ROC-AUC 0.681 → 0.792).
+- The improved SSL Transformer was **about tied with a supervised Transformer on F1** (0.710 vs 0.706) and **modestly better on ROC-AUC** (0.792 vs 0.745). It did not beat the Random Forest.
+- Validation scores were optimistic for the Transformers; the test set is the number to trust. See [Limitations](#limitations).
 
-This project aims to develop an ECG classification pipeline using 12-lead electrocardiogram (ECG) signals from the PTB-XL dataset.
+## Results
 
-The goal is to learn meaningful ECG representations through contrastive self-supervised pretraining and evaluate their usefulness for arrhythmia classification, particularly Atrial Fibrillation (AFib) detection.
+Mean ± standard deviation across 5 labeled subsets (seeds 42–46), 80 labeled training recordings each (40 Normal, 40 AF). The standard deviation is a population SD over seeds and reflects variation from which recordings were labeled and from fine-tuning, not sampling error in the 160-recording test set.
 
-## Dataset
+**Test set (PTB-XL fold 10, 160 recordings)**
 
-- Dataset: PTB-XL
-- Source: PhysioNet
-- Signal: 12-lead ECG
-- Sampling frequency: 100 Hz
-- Recording duration: 10 seconds
-- Current development subset: 1,120 recordings
-- Classes: Normal Sinus Rhythm (SR) and Atrial Fibrillation (AFib)
+| Model | Accuracy | F1 | ROC-AUC |
+|---|---:|---:|---:|
+| Random Forest (101 features) | **0.759 ± 0.022** | **0.775 ± 0.012** | **0.849 ± 0.016** |
+| SSL Transformer v2 | 0.703 ± 0.027 | 0.710 ± 0.014 | 0.792 ± 0.024 |
+| Supervised Transformer | 0.690 ± 0.030 | 0.706 ± 0.032 | 0.745 ± 0.030 |
+| SSL Transformer v1 | 0.641 ± 0.015 | 0.669 ± 0.012 | 0.681 ± 0.028 |
 
-## Model Architecture
+**Validation set (PTB-XL fold 9, 160 recordings), used for early stopping and design decisions**
 
-The current implementation includes:
+| Model | Accuracy | F1 | ROC-AUC |
+|---|---:|---:|---:|
+| Random Forest | 0.744 ± 0.044 | 0.762 ± 0.037 | 0.828 ± 0.024 |
+| SSL Transformer v2 | 0.760 ± 0.012 | 0.774 ± 0.015 | 0.805 ± 0.006 |
+| Supervised Transformer | 0.704 ± 0.018 | 0.722 ± 0.029 | 0.742 ± 0.022 |
+| SSL Transformer v1 | 0.668 ± 0.039 | 0.697 ± 0.041 | 0.714 ± 0.032 |
 
-- 1D convolutional patch embedding
-- Positional embeddings
-- Multi-head self-attention
-- Transformer encoder blocks
-- Classification head
-- Attention weight extraction
+On validation, SSL v2 beat the supervised Transformer on F1 and AUC in all 5 seeds. That advantage mostly did not carry over to the test set (see above).
 
-## Technologies
+An earlier single-seed comparison (one labeled subset) showed both Transformers well below the Random Forest at roughly 61% accuracy. Running 5 seeds showed that run underestimated the supervised Transformer, which is why all reported numbers use multiple seeds.
 
-- Python
-- PyTorch
-- NumPy
-- Pandas
-- WFDB
-- Scikit-learn
-- Matplotlib
+## Dataset and sampling
 
-## Project Structure
+PTB-XL contains 21,799 12-lead, 10-second clinical ECGs. This project uses the 100 Hz version (input shape `(12, 1000)`).
+
+**Labeled data (classification).** A balanced subset of 1,120 recordings was selected using diagnostic labels: 560 Normal (SR) and 560 AFIB.
+
+| Split | PTB-XL folds | Normal | AF | Total |
+|---|---|---:|---:|---:|
+| Train | 1–8 | 400 | 400 | 800 |
+| Validation | 9 | 80 | 80 | 160 |
+| Test | 10 | 80 | 80 | 160 |
+
+Each recording is z-score normalized per lead. Only 80 of the 800 training recordings (40 + 40) are used with labels. Five fixed labeled subsets (seeds 42–46) are shared by all models.
+
+**Unlabeled data (SSL v2 pretraining).** 4,000 additional recordings sampled at random from folds 1–8, with any diagnosis, plus the 800 training-split recordings (waveforms only). Validation and test folds are never used in pretraining. No diagnostic labels enter the contrastive loss.
+
+**Transparency note.** The 1,120-recording subset was chosen using diagnostic labels to get class balance. The 800 training recordings in the SSL pool therefore come from a label-selected subset, and the other 4,000 do not. Because the evaluation sets are balanced, accuracy and F1 do not reflect real-world performance where AF is much rarer.
+
+## Methods
+
+**Transformer.** 1D patch embedding (Conv1D, kernel 20, stride 20, 64 dimensions → 50 patches), learnable positional embeddings, 2 pre-norm Transformer blocks with 4 attention heads, mean pooling, and a linear classifier. About the size of a small encoder, built to run on a laptop (Apple M-series, PyTorch MPS).
+
+**Self-supervised pretraining (SimCLR-style, NT-Xent loss, temperature 0.2).** Two augmented views of each ECG pass through the encoder and a projection head.
+
+| | SSL v1 | SSL v2 |
+|---|---|---|
+| Pretraining data | 800 recordings | 4,800 recordings |
+| Augmentations | amplitude scale, noise, 0.5 s zero-mask | random circular shift (±2 s), amplitude scale, baseline wander, noise, lead dropout |
+| Batch size / epochs | 32 / 30 | 64 / 40 |
+
+The 0.5 s zero-mask was dropped in v2 because it can erase R-peaks, and irregular RR spacing is the defining signal of AF. Note that v1 and v2 differ in several factors at once (data, augmentations, batch size, epochs), so this project cannot say which change was responsible for the improvement.
+
+**Fine-tuning.** The same recipe for SSL and supervised models: AdamW, learning rate 1e-4, weight decay 1e-4, batch size 16, up to 40 epochs, early stopping (patience 8) on validation F1, and the best-validation-F1 checkpoint is kept. The test set is evaluated only after model selection.
+
+**Random Forest baseline.** 101 features per recording: per-lead mean, standard deviation, RMS, skewness, kurtosis, 10th/90th percentiles and mean absolute first difference (96 features), plus 5 RR-interval statistics from Lead II using basic SciPy peak detection. 300 trees, max depth 8, balanced class weights.
+
+## Exploratory analyses
+
+- **RR intervals.** On Lead II with simple peak detection, AF recordings showed a higher mean SDNN (0.158 s vs 0.132 s) and shorter mean RR (0.587 s vs 0.676 s) than Normal, but the distributions overlap. The detector is basic and not clinically validated, so these are exploratory features, not validated heart-rate-variability measurements.
+- **Attention.** `results/attention_comparison.png` shows attention-rollout overlays for a correct Normal, a correct AF, and one error of each type. These are exploratory visualizations; attention weights are not causal explanations and are not evidence of clinically meaningful reasoning. This figure and the prediction inspection were produced with the earlier SSL v1-based fine-tuned model, not the final v2 model.
+
+## Limitations
+
+- **Small evaluation sets.** 160 test recordings give roughly ±7 points of 95% uncertainty on accuracy. Differences of 1–3 points (for example SSL v2 vs the supervised Transformer on F1) are not meaningful.
+- **Validation optimism.** The validation set picks each model's best epoch and guided design decisions, and validation scores for the Transformers were higher than test scores.
+- **One pretraining run.** The 5 seeds vary the labeled subset and fine-tuning, not the pretraining itself, so variation between pretraining runs is not measured.
+- **Confounded improvement.** v2 changed data, augmentations, batch size and epochs together; no ablation separates them.
+- **Test set exposure.** Test metrics for the earlier models were printed during development. The v2 design was chosen using validation results and the reasoning above, and v2 was evaluated on the test set once.
+- **Two classes, balanced, one dataset.** No other rhythms, no natural class prevalence, no external validation set.
+- **Not a clinical tool.** This is a research and portfolio project, not a medical device.
+
+## Reproducing
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python src/prepare_labels.py
+python src/download_selected.py     # selected recordings + 4,000 unlabeled pool (folds 1-8)
+python src/prepare_dataset.py       # writes data/processed/{train,validation,test}.npz
+```
+
+Create the five shared labeled subsets (40 Normal + 40 AF per seed):
+
+```bash
+python - <<'EOF'
+import numpy as np
+
+y = np.load("data/processed/train.npz")["y"]
+out = {}
+for seed in [42, 43, 44, 45, 46]:
+    rng = np.random.default_rng(seed)
+    idx0 = rng.choice(np.where(y == 0)[0], 40, replace=False)
+    idx1 = rng.choice(np.where(y == 1)[0], 40, replace=False)
+    out[f"seed_{seed}"] = np.sort(np.concatenate([idx0, idx1]))
+np.savez("data/processed/labeled_indices.npz", **out)
+EOF
+```
+
+Then run the experiments:
+
+```bash
+python src/traditional_baseline.py   # Random Forest, 5 seeds -> results/rf_5seed_results.json
+python src/pretrain_ssl.py           # SSL v2 pretraining -> models/ssl_pretrained_v2.pth
+python src/finetune.py               # SSL v1 / v2 / supervised, 5 seeds
+```
+
+`src/finetune.py` has a `FINAL_EVAL` flag. While `False`, the test set is not loaded; set it to `True` only for the final report. SSL v1 is the earlier pretraining configuration (800 recordings, masking augmentation) and loads `models/ssl_pretrained.pth`, which the current `pretrain_ssl.py` does not regenerate. Datasets and model checkpoints are not committed (see `.gitignore`).
+
+## Repository structure
 
 ```text
-ecg-arrhythmia-detection-ssl/
-├── data/
-│   ├── raw/
-│   └── processed/
-├── models/
-│   └── transformer.py
-├── src/
-│   ├── download_selected.py
-│   ├── prepare_labels.py
-│   ├── prepare_dataset.py
-│   ├── explore_ecg.py
-│   └── test_model.py
-├── results/
-├── requirements.txt
-└── README.md
+models/transformer.py            ECG Transformer
+src/prepare_labels.py            select Normal / AFIB recordings from PTB-XL metadata
+src/download_selected.py         download selected recordings and the unlabeled SSL pool
+src/prepare_dataset.py           build normalized train / validation / test arrays
+src/pretrain_ssl.py              contrastive pretraining (v2)
+src/finetune.py                  fine-tuning and 5-seed comparison
+src/traditional_baseline.py      Random Forest baseline, 5 seeds
+src/analyze_dataset.py           dataset sanity checks
+src/analyze_rr_intervals.py      exploratory RR-interval analysis
+src/inspect_predictions.py       prediction / confidence inspection
+explainability/compare_attention.py   attention-rollout visualization
+results/                         figures and JSON results
 ```
 
-## Current Progress
+## Data and citation
 
-- [x] PTB-XL metadata download
-- [x] ECG signal download for 1,120 selected recordings
-- [x] Normal and AFib label preparation
-- [x] ECG Transformer implementation
-- [x] Multi-head attention extraction
-- [x] Transformer forward-pass testing
-- [ ] Dataset preprocessing and validation
-- [ ] Self-supervised contrastive pretraining
-- [ ] Fine-tuning for AFib classification
-- [ ] Supervised baseline comparison
-- [ ] Model evaluation
-- [ ] Attention-based explainability
-
-## Running the Project
-
-Create and activate a virtual environment:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Test the Transformer:
-
-```bash
-python src/test_model.py
-```
-
-## Disclaimer
-
-This is an ongoing research and learning project. It is not intended for clinical diagnosis or medical decision-making.
+PTB-XL is released under CC BY 4.0. Wagner, P., Strodthoff, N., Bousseljot, R.-D., et al. "PTB-XL, a large publicly available electrocardiography dataset." *Scientific Data* 7, 154 (2020).

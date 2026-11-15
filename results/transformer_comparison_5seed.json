@@ -1,0 +1,563 @@
+{
+  "ssl_v1": {
+    "42": {
+      "epochs_run": 13,
+      "validation": {
+        "accuracy": 0.6375,
+        "precision": 0.6410256410256411,
+        "recall": 0.625,
+        "f1": 0.6329113924050633,
+        "roc_auc": 0.7134375,
+        "confusion_matrix": [
+          [
+            52,
+            28
+          ],
+          [
+            30,
+            50
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.65625,
+        "precision": 0.654320987654321,
+        "recall": 0.6625,
+        "f1": 0.6583850931677019,
+        "roc_auc": 0.68515625,
+        "confusion_matrix": [
+          [
+            52,
+            28
+          ],
+          [
+            27,
+            53
+          ]
+        ]
+      }
+    },
+    "43": {
+      "epochs_run": 15,
+      "validation": {
+        "accuracy": 0.7125,
+        "precision": 0.6634615384615384,
+        "recall": 0.8625,
+        "f1": 0.75,
+        "roc_auc": 0.7521875,
+        "confusion_matrix": [
+          [
+            45,
+            35
+          ],
+          [
+            11,
+            69
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.64375,
+        "precision": 0.6095238095238096,
+        "recall": 0.8,
+        "f1": 0.6918918918918919,
+        "roc_auc": 0.6809375,
+        "confusion_matrix": [
+          [
+            39,
+            41
+          ],
+          [
+            16,
+            64
+          ]
+        ]
+      }
+    },
+    "44": {
+      "epochs_run": 14,
+      "validation": {
+        "accuracy": 0.71875,
+        "precision": 0.7011494252873564,
+        "recall": 0.7625,
+        "f1": 0.7305389221556886,
+        "roc_auc": 0.7471875,
+        "confusion_matrix": [
+          [
+            54,
+            26
+          ],
+          [
+            19,
+            61
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.65625,
+        "precision": 0.6470588235294118,
+        "recall": 0.6875,
+        "f1": 0.6666666666666666,
+        "roc_auc": 0.71640625,
+        "confusion_matrix": [
+          [
+            50,
+            30
+          ],
+          [
+            25,
+            55
+          ]
+        ]
+      }
+    },
+    "45": {
+      "epochs_run": 12,
+      "validation": {
+        "accuracy": 0.63125,
+        "precision": 0.6019417475728155,
+        "recall": 0.775,
+        "f1": 0.6775956284153005,
+        "roc_auc": 0.68015625,
+        "confusion_matrix": [
+          [
+            39,
+            41
+          ],
+          [
+            18,
+            62
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.61875,
+        "precision": 0.5959595959595959,
+        "recall": 0.7375,
+        "f1": 0.659217877094972,
+        "roc_auc": 0.63171875,
+        "confusion_matrix": [
+          [
+            40,
+            40
+          ],
+          [
+            21,
+            59
+          ]
+        ]
+      }
+    },
+    "46": {
+      "epochs_run": 20,
+      "validation": {
+        "accuracy": 0.6375,
+        "precision": 0.6,
+        "recall": 0.825,
+        "f1": 0.6947368421052632,
+        "roc_auc": 0.6771875,
+        "confusion_matrix": [
+          [
+            36,
+            44
+          ],
+          [
+            14,
+            66
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.63125,
+        "precision": 0.6060606060606061,
+        "recall": 0.75,
+        "f1": 0.6703910614525139,
+        "roc_auc": 0.69125,
+        "confusion_matrix": [
+          [
+            41,
+            39
+          ],
+          [
+            20,
+            60
+          ]
+        ]
+      }
+    }
+  },
+  "ssl_v2": {
+    "42": {
+      "epochs_run": 40,
+      "validation": {
+        "accuracy": 0.7625,
+        "precision": 0.7692307692307693,
+        "recall": 0.75,
+        "f1": 0.759493670886076,
+        "roc_auc": 0.8106249999999999,
+        "confusion_matrix": [
+          [
+            62,
+            18
+          ],
+          [
+            20,
+            60
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.7375,
+        "precision": 0.75,
+        "recall": 0.7125,
+        "f1": 0.7307692307692307,
+        "roc_auc": 0.82578125,
+        "confusion_matrix": [
+          [
+            61,
+            19
+          ],
+          [
+            23,
+            57
+          ]
+        ]
+      }
+    },
+    "43": {
+      "epochs_run": 28,
+      "validation": {
+        "accuracy": 0.74375,
+        "precision": 0.7010309278350515,
+        "recall": 0.85,
+        "f1": 0.768361581920904,
+        "roc_auc": 0.7929687500000001,
+        "confusion_matrix": [
+          [
+            51,
+            29
+          ],
+          [
+            12,
+            68
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.68125,
+        "precision": 0.6559139784946236,
+        "recall": 0.7625,
+        "f1": 0.7052023121387283,
+        "roc_auc": 0.75734375,
+        "confusion_matrix": [
+          [
+            48,
+            32
+          ],
+          [
+            19,
+            61
+          ]
+        ]
+      }
+    },
+    "44": {
+      "epochs_run": 30,
+      "validation": {
+        "accuracy": 0.75,
+        "precision": 0.7325581395348837,
+        "recall": 0.7875,
+        "f1": 0.7590361445783133,
+        "roc_auc": 0.8095312499999999,
+        "confusion_matrix": [
+          [
+            57,
+            23
+          ],
+          [
+            17,
+            63
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.71875,
+        "precision": 0.7215189873417721,
+        "recall": 0.7125,
+        "f1": 0.7169811320754716,
+        "roc_auc": 0.8110937500000001,
+        "confusion_matrix": [
+          [
+            58,
+            22
+          ],
+          [
+            23,
+            57
+          ]
+        ]
+      }
+    },
+    "45": {
+      "epochs_run": 31,
+      "validation": {
+        "accuracy": 0.775,
+        "precision": 0.7558139534883721,
+        "recall": 0.8125,
+        "f1": 0.7831325301204819,
+        "roc_auc": 0.8071875000000001,
+        "confusion_matrix": [
+          [
+            59,
+            21
+          ],
+          [
+            15,
+            65
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.7125,
+        "precision": 0.7236842105263158,
+        "recall": 0.6875,
+        "f1": 0.7051282051282052,
+        "roc_auc": 0.7848437500000001,
+        "confusion_matrix": [
+          [
+            59,
+            21
+          ],
+          [
+            25,
+            55
+          ]
+        ]
+      }
+    },
+    "46": {
+      "epochs_run": 29,
+      "validation": {
+        "accuracy": 0.76875,
+        "precision": 0.7087378640776699,
+        "recall": 0.9125,
+        "f1": 0.7978142076502732,
+        "roc_auc": 0.8035937500000001,
+        "confusion_matrix": [
+          [
+            50,
+            30
+          ],
+          [
+            7,
+            73
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.6625,
+        "precision": 0.6382978723404256,
+        "recall": 0.75,
+        "f1": 0.6896551724137931,
+        "roc_auc": 0.779375,
+        "confusion_matrix": [
+          [
+            46,
+            34
+          ],
+          [
+            20,
+            60
+          ]
+        ]
+      }
+    }
+  },
+  "supervised": {
+    "42": {
+      "epochs_run": 11,
+      "validation": {
+        "accuracy": 0.68125,
+        "precision": 0.6933333333333334,
+        "recall": 0.65,
+        "f1": 0.6709677419354839,
+        "roc_auc": 0.69921875,
+        "confusion_matrix": [
+          [
+            57,
+            23
+          ],
+          [
+            28,
+            52
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.725,
+        "precision": 0.7,
+        "recall": 0.7875,
+        "f1": 0.7411764705882353,
+        "roc_auc": 0.778125,
+        "confusion_matrix": [
+          [
+            53,
+            27
+          ],
+          [
+            17,
+            63
+          ]
+        ]
+      }
+    },
+    "43": {
+      "epochs_run": 17,
+      "validation": {
+        "accuracy": 0.7125,
+        "precision": 0.660377358490566,
+        "recall": 0.875,
+        "f1": 0.7526881720430108,
+        "roc_auc": 0.75421875,
+        "confusion_matrix": [
+          [
+            44,
+            36
+          ],
+          [
+            10,
+            70
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.68125,
+        "precision": 0.6494845360824743,
+        "recall": 0.7875,
+        "f1": 0.711864406779661,
+        "roc_auc": 0.7175,
+        "confusion_matrix": [
+          [
+            46,
+            34
+          ],
+          [
+            17,
+            63
+          ]
+        ]
+      }
+    },
+    "44": {
+      "epochs_run": 15,
+      "validation": {
+        "accuracy": 0.73125,
+        "precision": 0.7032967032967034,
+        "recall": 0.8,
+        "f1": 0.7485380116959064,
+        "roc_auc": 0.75953125,
+        "confusion_matrix": [
+          [
+            53,
+            27
+          ],
+          [
+            16,
+            64
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.7125,
+        "precision": 0.7125,
+        "recall": 0.7125,
+        "f1": 0.7125,
+        "roc_auc": 0.7678125,
+        "confusion_matrix": [
+          [
+            57,
+            23
+          ],
+          [
+            23,
+            57
+          ]
+        ]
+      }
+    },
+    "45": {
+      "epochs_run": 16,
+      "validation": {
+        "accuracy": 0.70625,
+        "precision": 0.6941176470588235,
+        "recall": 0.7375,
+        "f1": 0.7151515151515152,
+        "roc_auc": 0.7482812500000001,
+        "confusion_matrix": [
+          [
+            54,
+            26
+          ],
+          [
+            21,
+            59
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.6375,
+        "precision": 0.6309523809523809,
+        "recall": 0.6625,
+        "f1": 0.6463414634146342,
+        "roc_auc": 0.7009375,
+        "confusion_matrix": [
+          [
+            49,
+            31
+          ],
+          [
+            27,
+            53
+          ]
+        ]
+      }
+    },
+    "46": {
+      "epochs_run": 16,
+      "validation": {
+        "accuracy": 0.6875,
+        "precision": 0.65,
+        "recall": 0.8125,
+        "f1": 0.7222222222222222,
+        "roc_auc": 0.74703125,
+        "confusion_matrix": [
+          [
+            45,
+            35
+          ],
+          [
+            15,
+            65
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.69375,
+        "precision": 0.6631578947368421,
+        "recall": 0.7875,
+        "f1": 0.72,
+        "roc_auc": 0.76,
+        "confusion_matrix": [
+          [
+            48,
+            32
+          ],
+          [
+            17,
+            63
+          ]
+        ]
+      }
+    }
+  }
+}
