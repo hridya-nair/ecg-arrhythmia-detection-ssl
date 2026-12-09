@@ -9,3 +9,5 @@ models/*.pt
 results/*.npy
 results/*.npz
 .ipynb_checkpoints/
+models/*.joblib
+models/finetuned/

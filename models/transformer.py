@@ -74,9 +74,19 @@ class ECGTransformer(nn.Module):
         self.norm = nn.LayerNorm(embed_dim)
         self.classifier = nn.Linear(embed_dim, num_classes)
 
-    def encode(self, x, return_attentions=False):
+    def encode_tokens(self, x, patch_mask=None, return_attentions=False):
+        """Per-patch (per-timestamp) representations, shape (batch, patches, embed_dim).
+
+        patch_mask: optional (batch, patches) tensor of 0/1. Masked patches have their
+        embedding zeroed before the position embedding is added (used by TS2Vec-style
+        pretraining only).
+        """
         x = self.patch_embedding(x)
         x = x.transpose(1, 2)
+
+        if patch_mask is not None:
+            x = x * patch_mask.unsqueeze(-1)
+
         x = x + self.position_embedding
 
         attentions = []
@@ -90,7 +100,13 @@ class ECGTransformer(nn.Module):
             if return_attentions:
                 attentions.append(weights)
 
-        features = self.norm(x).mean(dim=1)
+        return self.norm(x), attentions
+
+    def encode(self, x, return_attentions=False):
+        tokens, attentions = self.encode_tokens(
+            x, return_attentions=return_attentions
+        )
+        features = tokens.mean(dim=1)
 
         return features, attentions
 

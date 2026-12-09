@@ -1,10 +1,14 @@
+import sys
 import json
+import joblib
 import numpy as np
 import matplotlib.pyplot as plt
 
 from pathlib import Path
-from scipy.signal import find_peaks
-from scipy.stats import skew, kurtosis
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.features import extract_features
 
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
@@ -13,69 +17,15 @@ from sklearn.metrics import (
     recall_score,
     f1_score,
     roc_auc_score,
+    average_precision_score,
     confusion_matrix
 )
 
 
-SAMPLE_RATE = 100
 SEEDS = [42, 43, 44, 45, 46]
 
 Path("results").mkdir(exist_ok=True)
-
-
-def extract_features(ecg):
-
-    features = []
-
-    # Features from all 12 leads
-    for lead in ecg:
-
-        features.extend([
-            np.mean(lead),
-            np.std(lead),
-            np.sqrt(np.mean(lead ** 2)),
-            skew(lead),
-            kurtosis(lead),
-            np.percentile(lead, 10),
-            np.percentile(lead, 90),
-            np.mean(np.abs(np.diff(lead)))
-        ])
-
-    # RR interval features from Lead II
-    lead = ecg[1]
-
-    positive, p = find_peaks(
-        lead, distance=30, prominence=0.8
-    )
-
-    negative, n = find_peaks(
-        -lead, distance=30, prominence=0.8
-    )
-
-    peaks = (
-        positive
-        if p["prominences"].sum() >= n["prominences"].sum()
-        else negative
-    )
-
-    rr = np.diff(peaks) / SAMPLE_RATE
-
-    rr = rr[(rr >= 0.3) & (rr <= 2.0)]
-
-    if len(rr) >= 2:
-        features.extend([
-            np.mean(rr),
-            np.std(rr),
-            np.sqrt(np.mean(np.diff(rr) ** 2)),
-            np.mean(np.abs(np.diff(rr)) > 0.05),
-            np.median(rr)
-        ])
-    else:
-        features.extend([0] * 5)
-
-    return np.nan_to_num(
-        np.array(features, dtype=np.float32)
-    )
+Path("models").mkdir(exist_ok=True)
 
 
 def load_dataset(path):
@@ -102,6 +52,7 @@ def evaluate(model, X, y):
         "recall": recall_score(y, predictions, zero_division=0),
         "f1": f1_score(y, predictions, zero_division=0),
         "roc_auc": roc_auc_score(y, probabilities),
+        "auprc": average_precision_score(y, probabilities),
         "confusion_matrix": confusion_matrix(y, predictions).tolist()
     }
 
@@ -136,6 +87,7 @@ for seed in SEEDS:
     )
 
     model.fit(X_labeled, y_labeled)
+    joblib.dump(model, f"models/rf_seed{seed}.joblib")
 
     val_metrics = evaluate(model, X_val, y_val)
     test_metrics = evaluate(model, X_test, y_test)
@@ -156,7 +108,7 @@ for seed in SEEDS:
 
 
 # Summary across seeds
-metric_names = ["accuracy", "precision", "recall", "f1", "roc_auc"]
+metric_names = ["accuracy", "precision", "recall", "f1", "roc_auc", "auprc"]
 
 for split in ["validation", "test"]:
     print(f"\n{'=' * 55}")

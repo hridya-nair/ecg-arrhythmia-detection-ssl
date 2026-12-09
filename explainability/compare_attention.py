@@ -13,13 +13,15 @@ from matplotlib.colors import Normalize
 from models.transformer import ECGTransformer
 
 
-# Configuration
-SAMPLES = [
-    (1, "Correct Normal"),
-    (90, "Correct AF"),
-    (0, "Normal misclassified as AF"),
-    (87, "AF misclassified as Normal")
-]
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--key", default="ssl_v3",
+                    help="fine-tuned model key, e.g. ssl_v3, ts2vec, ssl_v2, supervised")
+parser.add_argument("--seed", type=int, default=42)
+args = parser.parse_args()
+
+CHECKPOINT = Path(f"models/finetuned/{args.key}_seed{args.seed}.pth")
 
 LEAD_INDEX = 1
 SAMPLE_RATE = 100
@@ -42,17 +44,33 @@ data = np.load("data/processed/test.npz")
 X = data["X"]
 y = data["y"]
 
-# Load SSL fine-tuned model
+# Load the fine-tuned model
+if not CHECKPOINT.exists():
+    raise SystemExit(f"{CHECKPOINT} not found. Run src/finetune.py first.")
+
+print("Model:", CHECKPOINT)
+
 model = ECGTransformer().to(device)
-
-model.load_state_dict(
-    torch.load(
-        "models/ssl_finetuned.pth",
-        map_location=device
-    )
-)
-
+model.load_state_dict(torch.load(CHECKPOINT, map_location=device))
 model.eval()
+
+# Pick examples automatically: first correct Normal, first correct AF,
+# first Normal misclassified as AF, first AF misclassified as Normal
+with torch.no_grad():
+    all_predictions = model(
+        torch.tensor(X, dtype=torch.float32).to(device)
+    )[0].argmax(dim=1).cpu().numpy()
+
+SAMPLES = []
+for true_label, predicted, description in [
+    (0, 0, "Correct Normal"),
+    (1, 1, "Correct AF"),
+    (0, 1, "Normal misclassified as AF"),
+    (1, 0, "AF misclassified as Normal"),
+]:
+    matches = np.where((y == true_label) & (all_predictions == predicted))[0]
+    if len(matches):
+        SAMPLES.append((int(matches[0]), description))
 
 label_names = {
     0: "Normal",
@@ -188,6 +206,9 @@ for ax, (index, description) in zip(axes, SAMPLES):
     ax.grid(alpha=0.2)
 
 
+for ax in axes[len(SAMPLES):]:
+    ax.axis("off")
+
 # Shared color scale
 scalar_map = ScalarMappable(
     norm=Normalize(vmin=0, vmax=1),
@@ -204,12 +225,12 @@ fig.colorbar(
 )
 
 fig.suptitle(
-    "ECG Transformer: Attention Comparison",
+    f"ECG Transformer ({args.key}, seed {args.seed}): Attention Rollout (exploratory)",
     fontsize=16
 )
 
 # Save figure
-output_path = "results/attention_comparison.png"
+output_path = f"results/attention_comparison_{args.key}.png"
 
 plt.savefig(
     output_path,
@@ -219,4 +240,4 @@ plt.savefig(
 
 print("\nAttention comparison saved:", output_path)
 
-plt.show()
+# plt.show()  # uncomment to open a window locally

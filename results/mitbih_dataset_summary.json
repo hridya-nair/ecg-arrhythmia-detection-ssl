@@ -1,0 +1,405 @@
+{
+  "overall": {
+    "windows": 4383,
+    "normal_windows": 3847,
+    "af_windows": 536,
+    "af_prevalence": 0.12229066849190053,
+    "records_total": 48,
+    "records_with_af_windows": [
+      "201",
+      "202",
+      "203",
+      "210",
+      "217",
+      "219",
+      "221",
+      "222"
+    ]
+  },
+  "per_record": {
+    "100": {
+      "leads": [
+        "MLII",
+        "V5"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "101": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "102": {
+      "leads": [
+        "V5",
+        "V2"
+      ],
+      "normal": 7,
+      "af": 0
+    },
+    "103": {
+      "leads": [
+        "MLII",
+        "V2"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "104": {
+      "leads": [
+        "V5",
+        "V2"
+      ],
+      "normal": 13,
+      "af": 0
+    },
+    "105": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "106": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "107": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 0,
+      "af": 0
+    },
+    "108": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "109": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "111": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "112": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "113": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "114": {
+      "leads": [
+        "V5",
+        "MLII"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "115": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "116": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "117": {
+      "leads": [
+        "MLII",
+        "V2"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "118": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "119": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "121": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "122": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "123": {
+      "leads": [
+        "MLII",
+        "V5"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "124": {
+      "leads": [
+        "MLII",
+        "V4"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "200": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 69,
+      "af": 0
+    },
+    "201": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 71,
+      "af": 59
+    },
+    "202": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 57
+    },
+    "203": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 0,
+      "af": 100
+    },
+    "205": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "207": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "208": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "209": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "210": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 0,
+      "af": 100
+    },
+    "212": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "213": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "214": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "215": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "217": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 0,
+      "af": 16
+    },
+    "219": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 32,
+      "af": 100
+    },
+    "220": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "221": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 0,
+      "af": 100
+    },
+    "222": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 81,
+      "af": 4
+    },
+    "223": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "228": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "230": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 74,
+      "af": 0
+    },
+    "231": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "232": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 0,
+      "af": 0
+    },
+    "233": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    },
+    "234": {
+      "leads": [
+        "MLII",
+        "V1"
+      ],
+      "normal": 100,
+      "af": 0
+    }
+  }
+}
